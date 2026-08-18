@@ -3,6 +3,7 @@ import yfinance as yf
 import plotly.graph_objects as go
 from datetime import datetime
 import pytz
+from streamlit_autorefresh import st_autorefresh
 
 # 페이지 설정 (와이드 모드, 대시보드 제목)
 st.set_page_config(page_title="실시간 4분할 주식 모니터", layout="wide")
@@ -17,6 +18,12 @@ TARGET_STOCKS = [
 
 # 사이드바 설정 (공통 옵션)
 st.sidebar.header("⚙️ 공통 옵션 설정")
+
+# 🔄 자동 새로고침 옵션 추가 (초 단위)
+refresh_interval = st.sidebar.selectbox("자동 갱신 주기", [10, 30, 60, 300], index=1)
+# ms(밀리초) 단위로 변환하여 자동 새로고침 타이머 실행
+st_autorefresh(interval=refresh_interval * 1000, key="datarefresh")
+
 period = st.sidebar.selectbox("조회 기간", ["1d", "5d", "1mo", "6mo", "1y"], index=1)
 interval = st.sidebar.selectbox("시간 간격", ["1m", "2m", "5m", "15m", "1d"], index=2)
 
